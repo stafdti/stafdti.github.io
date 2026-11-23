@@ -7,7 +7,7 @@ This repository is a collection of small, browser-based applications generated w
 - [Block Cascade](#block-cascade)
 - [Conway's Game of Life](#conways-game-of-life)
 - [Police Chase 2000](#police-chase-2000)
-- [Meteroit](#meteroit)
+- [Meteroite](#meteroite)
 - [Drum Pad Machine](#drum-pad-machine)
 - [Finance Planner](#finance-planner)
 - [Parrondo Portfolio Lab](#parrondo-portfolio-lab)
