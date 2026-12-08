@@ -15,6 +15,7 @@ This repository is a collection of small, browser-based applications generated w
 - [Time Tracker](#time-tracker)
 - [FDE Self-Assessment](#fde-self-assessment)
 - [ByteWave Synthesizer](#bytewave-synthesizer)
+- [Mindmap Studio](#mindmap-studio)
 
 ## Projects
 
@@ -83,6 +84,12 @@ A standalone self-assessment tool for Forward Deployed Engineer readiness. It co
 A retro-styled standalone Web Audio synthesizer with configurable oscillator, filter, envelope, polyphonic keyboard playback, and immediate local patch persistence.
 
 [Open the ByteWave Synthesizer](synthesizer/index.html) · [Read the Synthesizer README](synthesizer/README.md)
+
+### Mindmap Studio
+
+A standalone web app to create and manage mindmap projects in your browser using localStorage. Features multi-project management and import/export.
+
+[Open Mindmap Studio](mindmap/index.html) · [Read the Mindmap Studio README](mindmap/README.md)
 
 ## License
 

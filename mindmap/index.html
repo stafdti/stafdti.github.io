@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindmap Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="headline-row">
+                    <div>
+                        <p class="eyebrow">Standalone HTML app</p>
+                        <h1>Mindmap Studio</h1>
+                    </div>
+                </div>
+            </div>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <h2>Projects</h2>
+                    <div class="heading-actions">
+                        <button
+                            type="button"
+                            class="help-icon"
+                            data-help-title="Projects"
+                            data-help-body="Create separate mindmap projects, switch between them at any time, and keep all project data saved locally in your browser."
+                            aria-label="Help for projects"
+                        >?</button>
+                        <button id="newProjectBtn" type="button" class="primary-btn"><span class="action-icon">🗎</span> New Project</button>
+                    </div>
+                </div>
+                <ul id="projectList" class="project-list"></ul>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <h2>Data</h2>
+                    <button
+                        type="button"
+                        class="help-icon"
+                        data-help-title="Data"
+                        data-help-body="Your data is stored as JSON in localStorage. Export a single project or the full backup, then import it again later on the same or another browser."
+                        aria-label="Help for data"
+                    >?</button>
+                </div>
+                <div class="data-actions">
+                    <button id="exportBtn" type="button"><span class="action-icon">⇩</span> Export Project</button>
+                    <button id="importBtn" type="button"><span class="action-icon">⇧</span> Import Project</button>
+                    <button id="exportAllBtn" type="button"><span class="action-icon">⇩</span> Export All</button>
+                </div>
+                <input type="file" id="importInput" accept="application/json,.json" hidden />
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <h2>Controls</h2>
+                    <button
+                        type="button"
+                        class="help-icon"
+                        data-help-title="Controls"
+                        data-help-body="Add root nodes, add children to the selected node, rename the current project, or delete it. You can also double-click nodes to rename them and drag them directly on the canvas."
+                        aria-label="Help for controls"
+                    >?</button>
+                </div>
+                <div class="control-list">
+                    <button id="addRootNodeBtn" type="button"><span class="action-icon">+</span> Add Root Node</button>
+                    <button id="addChildNodeBtn" type="button"><span class="action-icon">+</span> Add Child Node</button>
+                    <button id="renameProjectBtn" type="button"><span class="action-icon">✎</span> Rename Project</button>
+                    <button id="deleteProjectBtn" type="button" class="danger-btn"><span class="action-icon">🗑</span> Delete Project</button>
+                </div>
+            </section>
+        </aside>
+
+        <main class="workspace">
+            <header class="workspace-header">
+                <div>
+                    <p class="eyebrow">Current project</p>
+                    <h2 id="currentProjectName">No project selected</h2>
+                </div>
+                <div class="status-bar">
+                    <span id="nodeCountBadge" class="badge">0 nodes</span>
+                    <span class="badge subtle">Local only</span>
+                </div>
+            </header>
+
+            <section class="canvas-panel">
+                <div class="canvas-toolbar">
+                    <div class="canvas-toolbar-left">
+                        <span id="selectionInfo" class="selection-summary">Select a project to begin.</span>
+                        <button
+                            type="button"
+                            class="help-icon"
+                            data-help-title="Canvas"
+                            data-help-body="The canvas fits the visible viewport. Select nodes to work with them, drag nodes to reposition them live, and use Center View to tidy the current project layout."
+                            aria-label="Help for canvas"
+                        >?</button>
+                    </div>
+                    <div class="canvas-actions">
+                        <button id="undoBtn" type="button" title="Undo (Ctrl/Cmd+Z)"><span class="action-icon">↶</span> Undo</button>
+                        <button id="redoBtn" type="button" title="Redo (Ctrl/Cmd+Shift+Z)"><span class="action-icon">↷</span> Redo</button>
+                        <button id="resetViewBtn" type="button"><span class="action-icon">⌖</span> Reset View</button>
+                        <button id="fitViewBtn" type="button"><span class="action-icon">⊙</span> Center View</button>
+                        <button id="simpleViewBtn" type="button" aria-pressed="false"><span class="action-icon">▣</span> Simple View</button>
+                    </div>
+                </div>
+                <div id="mindmapContainer" class="mindmap-container">
+                    <svg id="connectionLayer" class="connection-layer" aria-hidden="true"></svg>
+                    <div id="emptyState" class="empty-state" hidden aria-hidden="true"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <dialog id="helpDialog" class="help-dialog">
+        <form method="dialog" class="help-dialog-content">
+            <div class="help-dialog-header">
+                <h3 id="helpDialogTitle">Help</h3>
+                <button type="submit" class="help-dialog-close" aria-label="Close help dialog">✕</button>
+            </div>
+            <p id="helpDialogBody"></p>
+        </form>
+    </dialog>
+
+    <template id="nodeTemplate">
+        <div class="node" tabindex="0">
+            <div class="node-toolbar">
+                <button type="button" data-action="edit-label" title="Edit label" aria-label="Edit label"><span class="node-action-icon edit-icon">✎</span></button>
+                <button type="button" data-action="add-child" title="Add child" aria-label="Add child"><span class="node-action-icon add-icon">+</span></button>
+                <button type="button" data-action="add-sibling" title="Add sibling" aria-label="Add sibling"><span class="node-action-icon add-icon">↔</span></button>
+                <button type="button" data-action="delete-node" title="Delete node" aria-label="Delete node"><span class="node-action-icon delete-icon">🗑</span></button>
+            </div>
+            <div class="node-content">
+                <span class="node-label"></span>
+                <input class="node-input" type="text" />
+                <div class="node-color-picker" role="group" aria-label="Node color">
+                    <button type="button" class="color-swatch violet" data-color="violet" aria-label="Violet" title="Violet"><span>Violet</span></button>
+                    <button type="button" class="color-swatch cyan" data-color="cyan" aria-label="Cyan" title="Cyan"><span>Cyan</span></button>
+                    <button type="button" class="color-swatch green" data-color="green" aria-label="Green" title="Green"><span>Green</span></button>
+                    <button type="button" class="color-swatch orange" data-color="orange" aria-label="Orange" title="Orange"><span>Orange</span></button>
+                    <button type="button" class="color-swatch pink" data-color="pink" aria-label="Pink" title="Pink"><span>Pink</span></button>
+                    <button type="button" class="color-swatch blue" data-color="blue" aria-label="Blue" title="Blue"><span>Blue</span></button>
+                    <button type="button" class="color-swatch teal" data-color="teal" aria-label="Teal" title="Teal"><span>Teal</span></button>
+                    <button type="button" class="color-swatch gold" data-color="gold" aria-label="Gold" title="Gold"><span>Gold</span></button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
