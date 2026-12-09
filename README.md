@@ -18,6 +18,7 @@ This repository is a collection of small, browser-based applications generated w
 - [Mindmap Studio](#mindmap-studio)
 - [Jumper](#jumper)
 - [Sky Run](#sky-run)
+- [Scientific Calculator](#scientific-calculator)
 
 ## Projects
 
@@ -111,6 +112,12 @@ A responsive vertical platform arcade game built with plain HTML, CSS, and JavaS
 An original endless side-scrolling jump-and-run game built with plain HTML, CSS, and JavaScript. Navigate floating platforms, stomp abstract roaming drones, and survive with one life while the trail procedurally extends forever. It uses original geometric visuals and no external game assets.
 
 [Open Sky Run](sky-run/index.html)
+
+### Scientific Calculator
+
+A standalone scientific calculator supporting trigonometric functions, logarithms, powers, roots, factorials, constants, degree/radian modes, keyboard input, and previous-answer reuse without external dependencies.
+
+[Open Scientific Calculator](scientific-calculator/index.html) · [Read the Scientific Calculator README](scientific-calculator/README.md)
 
 ## License
 
