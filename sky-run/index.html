@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101828">
+  <title>Sky Run — Endless Trail</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">ENDLESS TRAIL</p>
+        <h1>SKY RUN</h1>
+      </div>
+      <div class="actions">
+        <button id="pauseButton" type="button">PAUSE</button>
+        <button id="soundButton" type="button" aria-pressed="true">SOUND ON</button>
+      </div>
+    </header>
+    <section class="game-card" aria-label="Sky Run game">
+        <div class="hud">
+        <div><span>SCORE</span><strong id="score">0</strong></div>
+        <div><span>BEST</span><strong id="best">0</strong></div>
+        <div><span>LIFE</span><strong>1</strong></div>
+      </div>
+      <div class="screen-wrap">
+        <canvas id="game" width="900" height="520" aria-label="Sky Run gameplay canvas"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="overlay-card">
+            <div class="badge">✦</div>
+            <h2 id="overlayTitle">RUN THE SKYLINE</h2>
+            <p id="overlayText">Run across floating ledges, jump only when you press Space, collect stars, and survive with one life.</p>
+            <button class="primary" id="startButton" type="button">START RUN</button>
+          </div>
+        </div>
+      </div>
+      <div class="mobile-controls">
+        <button data-control="left" type="button" aria-label="Move left">◀</button>
+        <button data-control="jump" type="button" aria-label="Jump">JUMP</button>
+        <button data-control="right" type="button" aria-label="Move right">▶</button>
+      </div>
+    </section>
+    <p class="help">Move with <kbd>A</kbd>/<kbd>D</kbd>. Jump with <kbd>Space</kbd>. Collect stars, chain combos, grab power-ups, break blocks, dodge fire, and survive changing weather.</p>
+    <footer>Original canvas game · no external assets · localStorage settings and high score</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

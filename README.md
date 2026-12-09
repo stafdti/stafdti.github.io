@@ -17,6 +17,7 @@ This repository is a collection of small, browser-based applications generated w
 - [ByteWave Synthesizer](#bytewave-synthesizer)
 - [Mindmap Studio](#mindmap-studio)
 - [Jumper](#jumper)
+- [Sky Run](#sky-run)
 
 ## Projects
 
@@ -97,6 +98,12 @@ A standalone web app to create and manage mindmap projects in your browser using
 A responsive vertical platform arcade game built with plain HTML, CSS, and JavaScript. Bounce across procedurally generated platforms, climb for points, enjoy generated Web Audio effects, and chase a high score saved in localStorage.
 
 [Open Jumper](jumper/index.html)
+
+### Sky Run
+
+An original endless side-scrolling jump-and-run game built with plain HTML, CSS, and JavaScript. Navigate floating platforms, stomp abstract roaming drones, and survive with one life while the trail procedurally extends forever. It uses original geometric visuals and no external game assets.
+
+[Open Sky Run](sky-run/index.html)
 
 ## License
 
