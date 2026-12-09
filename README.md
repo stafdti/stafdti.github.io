@@ -19,6 +19,7 @@ This repository is a collection of small, browser-based applications generated w
 - [Jumper](#jumper)
 - [Sky Run](#sky-run)
 - [Scientific Calculator](#scientific-calculator)
+- [World Quest — Country Quiz](#world-quest--country-quiz)
 
 ## Projects
 
@@ -118,6 +119,12 @@ An original endless side-scrolling jump-and-run game built with plain HTML, CSS,
 A standalone scientific calculator supporting trigonometric functions, logarithms, powers, roots, factorials, constants, degree/radian modes, keyboard input, and previous-answer reuse without external dependencies.
 
 [Open Scientific Calculator](scientific-calculator/index.html) · [Read the Scientific Calculator README](scientific-calculator/README.md)
+
+### World Quest — Country Quiz
+
+An English, map-centered country quiz with ten-question rounds, instant feedback, points for correct answers, and a localStorage highscore table.
+
+[Open World Quest — Country Quiz](country-quiz/index.html) · [Read the World Quest README](country-quiz/README.md)
 
 ## License
 

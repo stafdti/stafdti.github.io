@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Quest — Country Quiz</title>
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+<main class="shell">
+<header class="topbar"><div class="brand"><div class="eyebrow" id="eyebrow">World Quest</div><h1 id="title">Country Quiz</h1><p id="intro">Read the clue, use the glowing map marker, and pick the correct country. Ten questions make one round.</p></div><div class="language"><label for="languageSelect" id="languageLabel">Language</label><select id="languageSelect"><option value="en">English</option><option value="de">Deutsch</option></select></div><div class="stats"><div class="stat"><span id="questionStat">Question</span><strong id="questionCount">1 / 10</strong></div><div class="stat"><span id="scoreStat">Score</span><strong id="score">0</strong></div><div class="stat"><span id="bestStat">Best</span><strong id="best">0</strong></div></div></header>
+<section class="layout" aria-live="polite">
+<article class="card map-card"><div class="map-head"><h2 id="mapTitle">Live world map</h2><small id="mapHint">The marker points to the answer</small></div><div class="map-wrap"><div id="map" role="img" aria-label="World map with country borders"></div></div><div class="map-legend"><span>North America</span><span>Atlantic</span><span>Europe · Asia · Africa</span></div></article>
+<article class="card quiz-card"><div id="quizView"><div class="question-label" id="questionLabel">Question 1 of 10</div><div class="progress"><i id="progressBar"></i></div><div class="question" id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback" role="status"></div><div class="controls"><button class="primary hidden" id="nextButton">Next question</button><button class="secondary" id="skipButton">Skip</button></div></div><div id="resultView" class="result hidden"><div class="eyebrow" id="roundComplete">Round complete</div><h2 id="exploringTitle">Great exploring!</h2><div class="result-score" id="finalScore">0 / 10</div><p id="resultMessage"></p><button class="primary" id="restartButton">Play another round</button><div class="highscores"><h3>Local highscore</h3><ol id="highscoreList"></ol></div></div><div class="tip">Tip: country names are shown in English. Your highscore is saved only in this browser using localStorage.</div></article>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" defer></script>
+<script src="app.js"></script>
+
+</body>
+</html>
