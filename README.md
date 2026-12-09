@@ -16,6 +16,7 @@ This repository is a collection of small, browser-based applications generated w
 - [FDE Self-Assessment](#fde-self-assessment)
 - [ByteWave Synthesizer](#bytewave-synthesizer)
 - [Mindmap Studio](#mindmap-studio)
+- [Jumper](#jumper)
 
 ## Projects
 
@@ -90,6 +91,12 @@ A retro-styled standalone Web Audio synthesizer with configurable oscillator, fi
 A standalone web app to create and manage mindmap projects in your browser using localStorage. Features multi-project management and import/export.
 
 [Open Mindmap Studio](mindmap/index.html) · [Read the Mindmap Studio README](mindmap/README.md)
+
+### Jumper
+
+A responsive vertical platform arcade game built with plain HTML, CSS, and JavaScript. Bounce across procedurally generated platforms, climb for points, enjoy generated Web Audio effects, and chase a high score saved in localStorage.
+
+[Open Jumper](jumper/index.html)
 
 ## License
 

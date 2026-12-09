@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10182f">
+  <title>Jumper — Skybound</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">SKYBOUND ARCADE</p>
+        <h1>JUMPER</h1>
+      </div>
+      <div class="top-actions">
+        <button id="soundButton" type="button" aria-pressed="true">SOUND ON</button>
+        <button id="pauseButton" type="button">PAUSE</button>
+        <button id="helpButton" type="button" aria-expanded="false">HELP</button>
+      </div>
+    </header>
+
+    <section class="game-card" aria-label="Jumper game">
+      <div class="hud">
+        <div><span>HEIGHT</span><strong id="score">0</strong></div>
+        <div><span>BEST</span><strong id="best">0</strong></div>
+        <div><span>PLATFORM</span><strong id="platforms">0</strong></div>
+      </div>
+      <div class="screen-wrap">
+        <canvas id="game" width="420" height="720" aria-label="Jumper gameplay canvas"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="overlay-card">
+            <div class="mascot">✦</div>
+            <h2 id="overlayTitle">JUMP INTO THE SKY</h2>
+            <p id="overlayText">Land on platforms, climb higher, and keep your streak alive.</p>
+            <button class="primary" id="startButton" type="button">START RUN</button>
+          </div>
+        </div>
+      </div>
+      <div class="mobile-controls" aria-label="Touch controls">
+        <button type="button" data-control="left" aria-label="Move left">←</button>
+        <button type="button" data-control="right" aria-label="Move right">→</button>
+      </div>
+    </section>
+
+    <dialog id="helpDialog" class="help-dialog">
+      <div class="help-content">
+        <h2>HOW TO PLAY</h2>
+        <p><strong>Controls:</strong> use <kbd>←</kbd> <kbd>→</kbd> or A/D. Your jumper bounces automatically.</p>
+        <p><strong>Platforms:</strong> pass platforms while rising to score points. Pink jump pads launch 3× higher, orange turbo platforms give a strong boost, and purple moon platforms slow time without reducing jump height.</p>
+        <p><strong>Goal:</strong> climb as high as possible and beat the locally saved high score.</p>
+        <button id="closeHelpButton" class="primary" type="button">CLOSE</button>
+      </div>
+    </dialog>
+    <footer>Plain HTML, CSS &amp; JavaScript · Web Audio effects · localStorage high score</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
