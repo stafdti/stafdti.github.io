@@ -9,7 +9,7 @@ This repository is a collection of small, browser-based applications generated w
 - [Police Chase 2000](#police-chase-2000)
 - [Meteroite](#meteroite)
 - [Drum Pad Machine](#drum-pad-machine)
-- [Finance Planner](#finance-planner)
+- [Finance Planner](#finance-planner) - [Chemie Explorer](#chemie-explorer)
 - [Parrondo Portfolio Lab](#parrondo-portfolio-lab)
 - [RetroOS 1984](#retroos-1984)
 - [Time Tracker](#time-tracker)
@@ -20,6 +20,13 @@ This repository is a collection of small, browser-based applications generated w
 - [Sky Run](#sky-run)
 
 ## Projects
+
+### Chemie Explorer
+
+A standalone bilingual (German/English) chemistry learning app with an interactive periodic table, element search, category filters, and educational facts.
+
+[Open Chemie Explorer](chemie/index.html)
+
 
 ### Meteroite
 
