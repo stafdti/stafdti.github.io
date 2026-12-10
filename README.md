@@ -20,6 +20,7 @@ This repository is a collection of small, browser-based applications generated w
 - [Sky Run](#sky-run)
 - [Scientific Calculator](#scientific-calculator)
 - [World Quest — Country Quiz](#world-quest--country-quiz)
+- [School Dashboard](#school-dashboard)
 
 ## Projects
 
@@ -125,6 +126,12 @@ A standalone scientific calculator supporting trigonometric functions, logarithm
 An English, map-centered country quiz with ten-question rounds, instant feedback, points for correct answers, and a localStorage highscore table.
 
 [Open World Quest — Country Quiz](country-quiz/index.html) · [Read the World Quest README](country-quiz/README.md)
+
+### School Dashboard
+
+A web-based learning dashboard that brings together all school subjects and related mini-apps for interactive study and presentations.
+
+[Open School Dashboard](school/index.html)
 
 ## License
 

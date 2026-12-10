@@ -1,0 +1,41 @@
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+  color: #1565c0;
+}
+
+.reveal ul,
+.reveal ol,
+.reveal p {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.reveal .factbox {
+  display: block;
+  margin: 14px 0;
+  padding: 12px 16px;
+  background: rgba(21, 101, 192, 0.08);
+  border-left: 5px solid #1565c0;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.reveal .important {
+  color: #b71c1c;
+  font-weight: bold;
+}
+
+.back-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1565c0;
+  padding: 10px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+}

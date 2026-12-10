@@ -45,9 +45,9 @@
 
         .dashboard {
             width: 100%;
-            max-width: 900px;
+            min-width: 0;
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 24px;
         }
 
@@ -80,13 +80,13 @@
 
         .dashboard-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
         }
 
         .bom-section {
             width: 100%;
-            max-width: 900px;
+            min-width: 0;
             margin-top: 24px;
             padding: 18px;
             background: var(--group-bg);
@@ -194,14 +194,27 @@
             text-align: center;
         }
 
+        @media (max-width: 1100px) {
+            .dashboard {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .dashboard-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
         @media (max-width: 640px) {
             body {
-                padding: 32px 16px;
+                padding: 32px 8px;
             }
 
             .dashboard {
-                grid-template-columns: 1fr;
-                gap: 20px;
+                gap: 16px;
+            }
+
+            .dashboard-grid {
+                gap: 10px;
             }
 
             .app-group {
@@ -210,8 +223,12 @@
         }
 
         @media (max-width: 360px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
             .dashboard-grid {
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: 1fr;
                 gap: 10px;
             }
 
@@ -283,18 +300,6 @@
                     <span class="icon">💰</span>
                     <span class="label">Finance Planner</span>
                 </a>
-                <a class="widget" href="chemie/index.html" title="Chemie Explorer">
-                    <span class="icon">⚗️</span>
-                    <span class="label">Chemie Explorer</span>
-                </a>
-                <a class="widget" href="scientific-calculator/index.html" title="Scientific Calculator">
-                    <span class="icon">🧮</span>
-                    <span class="label">Scientific Calculator</span>
-                </a>
-                <a class="widget" href="country-quiz/index.html" title="World Quest Country Quiz">
-                    <span class="icon">🌍</span>
-                    <span class="label">World Quest Quiz</span>
-                </a>
                 <a class="widget" href="parrondo paradox/index.html" title="Parrondo Paradox">
                     <span class="icon">🗠</span>
                     <span class="label">Parrondo Paradox</span>
@@ -338,6 +343,27 @@
                 <a class="widget" href="retro-os/index.html" title="RetroOS 1984">
                     <span class="icon">💾</span>
                     <span class="label">RetroOS 1984</span>
+                </a>
+            </div>
+        </section>
+        <section class="app-group" aria-labelledby="school-title">
+            <h2 class="group-title" id="school-title">📚 Learning / School</h2>
+            <div class="dashboard-grid">
+                <a class="widget" href="school/index.html" title="School Dashboard">
+                    <span class="icon">🏫</span>
+                    <span class="label">School Dashboard</span>
+                </a>
+                <a class="widget" href="chemie/index.html" title="Chemie Explorer">
+                    <span class="icon">⚗️</span>
+                    <span class="label">Chemie Explorer</span>
+                </a>
+                <a class="widget" href="scientific-calculator/index.html" title="Scientific Calculator">
+                    <span class="icon">🧮</span>
+                    <span class="label">Scientific Calculator</span>
+                </a>
+                <a class="widget" href="country-quiz/index.html" title="World Quest Country Quiz">
+                    <span class="icon">🌍</span>
+                    <span class="label">World Quest Quiz</span>
                 </a>
             </div>
         </section>
