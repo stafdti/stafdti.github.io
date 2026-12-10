@@ -2,12 +2,13 @@
   "use strict";
 
   const STORAGE_KEY = "mindmap-studio-data";
+  const SIMPLE_VIEW_STORAGE_KEY = "mindmap-studio-simple-view";
   const SCHEMA_VERSION = 2;
   const NODE_WIDTH = 220;
   const NODE_HEIGHT = 118;
   const NODE_GAP_X = 56;
   const NODE_GAP_Y = 28;
-  const CONTAINER_PADDING = 24;
+  const CONTAINER_PADDING = 0;
 
   class MindmapStudio {
     constructor() {
@@ -18,7 +19,7 @@
       this.future = [];
       this.view = { scale: 1, offsetX: 0, offsetY: 0 };
       this.canvasPanState = null;
-      this.simpleView = false;
+      this.simpleView = localStorage.getItem(SIMPLE_VIEW_STORAGE_KEY) === "true";
 
       this.elements = {
         projectList: document.getElementById("projectList"),
@@ -50,6 +51,11 @@
 
       this.bindEvents();
       this.render();
+    }
+
+    updateSimpleViewButton() {
+      this.elements.simpleViewBtn.setAttribute("aria-pressed", String(this.simpleView));
+      this.elements.simpleViewBtn.classList.toggle("active", this.simpleView);
     }
 
     createEmptyState() {
@@ -183,9 +189,10 @@
       this.elements.fitViewBtn.addEventListener("click", () => this.autoLayout());
       this.elements.simpleViewBtn.addEventListener("click", () => {
         this.simpleView = !this.simpleView;
-        this.elements.simpleViewBtn.setAttribute("aria-pressed", String(this.simpleView));
-        this.elements.simpleViewBtn.classList.toggle("active", this.simpleView);
+        localStorage.setItem(SIMPLE_VIEW_STORAGE_KEY, String(this.simpleView));
+        this.updateSimpleViewButton();
         this.renderNodes();
+        this.renderConnections();
       });
       this.elements.resetViewBtn.addEventListener("click", () => this.resetView());
       this.elements.undoBtn.addEventListener("click", () => this.undo());
@@ -528,8 +535,8 @@
         nodeId,
         startX: node.x,
         startY: node.y,
-        offsetX: event.clientX - canvasBox.left - this.view.offsetX / this.view.scale - node.x,
-        offsetY: event.clientY - canvasBox.top - this.view.offsetY / this.view.scale - node.y,
+        offsetX: (event.clientX - canvasBox.left - this.view.offsetX) / this.view.scale - node.x,
+        offsetY: (event.clientY - canvasBox.top - this.view.offsetY) / this.view.scale - node.y,
         nodeElement: activeNodeElement,
       };
 
@@ -553,8 +560,10 @@
       const nextX = (event.clientX - canvasBox.left - this.view.offsetX) / this.view.scale - this.dragState.offsetX;
       const nextY = (event.clientY - canvasBox.top - this.view.offsetY) / this.view.scale - this.dragState.offsetY;
 
-      node.x = this.clamp(nextX, CONTAINER_PADDING, Math.max(CONTAINER_PADDING, bounds.width - NODE_WIDTH - CONTAINER_PADDING));
-      node.y = this.clamp(nextY, CONTAINER_PADDING, Math.max(CONTAINER_PADDING, bounds.height - NODE_HEIGHT - CONTAINER_PADDING));
+      const nodeWidth = this.dragState.nodeElement.offsetWidth || NODE_WIDTH;
+      const nodeHeight = this.dragState.nodeElement.offsetHeight || NODE_HEIGHT;
+      node.x = this.clamp(nextX, CONTAINER_PADDING, Math.max(CONTAINER_PADDING, bounds.width - nodeWidth - CONTAINER_PADDING));
+      node.y = this.clamp(nextY, CONTAINER_PADDING, Math.max(CONTAINER_PADDING, bounds.height - nodeHeight - CONTAINER_PADDING));
       this.dragState.nodeElement.style.left = `${node.x}px`;
       this.dragState.nodeElement.style.top = `${node.y}px`;
       this.dragState.nodeElement.classList.add("dragging");
@@ -579,6 +588,7 @@
     }
 
     render() {
+      this.updateSimpleViewButton();
       this.renderProjectList();
       this.renderProjectSummary();
       this.renderNodes();
@@ -752,11 +762,13 @@
       const direction = event.deltaY < 0 ? 1.1 : 0.9;
       this.view.scale = this.clamp(this.view.scale * direction, 0.5, 2.2);
       this.renderViewport();
+      this.renderConnections();
     }
 
     resetView() {
       this.view = { scale: 1, offsetX: 0, offsetY: 0 };
       this.renderViewport();
+      this.renderConnections();
     }
 
     renderViewport() {
@@ -796,20 +808,54 @@
 
         const parentElement = this.elements.mindmapContainer.querySelector(`[data-node-id="${CSS.escape(parent.id)}"]`);
         const childElement = this.elements.mindmapContainer.querySelector(`[data-node-id="${CSS.escape(node.id)}"]`);
-        const canvasBox = this.elements.mindmapContainer.getBoundingClientRect();
+        const layerBox = connectionLayer.getBoundingClientRect();
         const parentBox = parentElement?.getBoundingClientRect();
         const childBox = childElement?.getBoundingClientRect();
-        const startX = parentBox ? parentBox.right - canvasBox.left : parent.x + NODE_WIDTH;
-        const startY = parentBox ? parentBox.top - canvasBox.top + parentBox.height / 2 : parent.y + NODE_HEIGHT / 2;
-        const endX = childBox ? childBox.left - canvasBox.left : node.x;
-        const endY = childBox ? childBox.top - canvasBox.top + childBox.height / 2 : node.y + NODE_HEIGHT / 2;
-        const controlOffset = Math.max(40, Math.abs(endX - startX) * 0.38);
+        const scale = this.view.scale || 1;
+        const parentCenterX = parentBox
+          ? (parentBox.left - layerBox.left + parentBox.width / 2) / scale
+          : parent.x + NODE_WIDTH / 2;
+        const parentCenterY = parentBox
+          ? (parentBox.top - layerBox.top + parentBox.height / 2) / scale
+          : parent.y + NODE_HEIGHT / 2;
+        const childCenterX = childBox
+          ? (childBox.left - layerBox.left + childBox.width / 2) / scale
+          : node.x + NODE_WIDTH / 2;
+        const childCenterY = childBox
+          ? (childBox.top - layerBox.top + childBox.height / 2) / scale
+          : node.y + NODE_HEIGHT / 2;
+        const deltaX = childCenterX - parentCenterX;
+        const deltaY = childCenterY - parentCenterY;
+        const parentWidth = parentBox ? parentBox.width / scale : NODE_WIDTH;
+        const parentHeight = parentBox ? parentBox.height / scale : NODE_HEIGHT;
+        const childWidth = childBox ? childBox.width / scale : NODE_WIDTH;
+        const childHeight = childBox ? childBox.height / scale : NODE_HEIGHT;
+
+        let startX = parentCenterX;
+        let startY = parentCenterY;
+        let endX = childCenterX;
+        let endY = childCenterY;
+        let controlOffset;
+
+        if (Math.abs(deltaX) >= Math.abs(deltaY)) {
+          const direction = deltaX >= 0 ? 1 : -1;
+          startX += direction * parentWidth / 2;
+          endX -= direction * childWidth / 2;
+          controlOffset = Math.max(40, Math.abs(endX - startX) * 0.38);
+        } else {
+          const direction = deltaY >= 0 ? 1 : -1;
+          startY += direction * parentHeight / 2;
+          endY -= direction * childHeight / 2;
+          controlOffset = Math.max(40, Math.abs(endY - startY) * 0.38);
+        }
 
         const line = document.createElementNS(namespace, "path");
         line.setAttribute("class", "connection-line");
         line.setAttribute(
           "d",
-          `M ${startX} ${startY} C ${startX + controlOffset} ${startY}, ${endX - controlOffset} ${endY}, ${endX} ${endY}`
+          Math.abs(deltaX) >= Math.abs(deltaY)
+            ? `M ${startX} ${startY} C ${startX + (deltaX >= 0 ? controlOffset : -controlOffset)} ${startY}, ${endX - (deltaX >= 0 ? controlOffset : -controlOffset)} ${endY}, ${endX} ${endY}`
+            : `M ${startX} ${startY} C ${startX} ${startY + (deltaY >= 0 ? controlOffset : -controlOffset)}, ${endX} ${endY - (deltaY >= 0 ? controlOffset : -controlOffset)}, ${endX} ${endY}`
         );
         connectionLayer.append(line);
       });
@@ -826,6 +872,7 @@
       this.touchProject(project);
       this.saveState();
       this.render();
+      this.renderConnections();
     }
 
     autoLayoutProject(project) {
