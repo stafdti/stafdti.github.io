@@ -4,12 +4,14 @@ This repository is a collection of small, browser-based applications generated w
 
 ## Table of contents
 
+- [Base64 & Timestamp Tools](tools/README.md)
 - [Block Cascade](#block-cascade)
 - [Conway's Game of Life](#conways-game-of-life)
 - [Police Chase 2000](#police-chase-2000)
 - [Meteroite](#meteroite)
 - [Drum Pad Machine](#drum-pad-machine)
-- [Finance Planner](#finance-planner) - [Chemie Explorer](#chemie-explorer)
+- [Finance Planner](#finance-planner)
+- [Chemie Explorer](#chemie-explorer)
 - [Parrondo Portfolio Lab](#parrondo-portfolio-lab)
 - [RetroOS 1984](#retroos-1984)
 - [Time Tracker](#time-tracker)
@@ -20,16 +22,21 @@ This repository is a collection of small, browser-based applications generated w
 - [Sky Run](#sky-run)
 - [Scientific Calculator](#scientific-calculator)
 - [World Quest — Country Quiz](#world-quest--country-quiz)
-- [School Dashboard](#school-dashboard)
-
+- [School Dashboard](school/README.md)
 ## Projects
+
+
+### Base64 & Timestamp Tools
+
+A standalone browser utility for Base64 encoding/decoding and converting Unix timestamps in different common variants such as seconds, milliseconds, and microseconds into readable UTC date/time output.
+
+[Open Base64 & Timestamp Tools](tools/index.html) · [Read the Base64 & Timestamp Tools README](tools/README.md)
 
 ### Chemie Explorer
 
 A standalone bilingual (German/English) chemistry learning app with an interactive periodic table, element search, category filters, and educational facts.
 
 [Open Chemie Explorer](chemie/index.html)
-
 
 ### Meteroite
 
@@ -107,13 +114,13 @@ A standalone web app to create and manage mindmap projects in your browser using
 
 A responsive vertical platform arcade game built with plain HTML, CSS, and JavaScript. Bounce across procedurally generated platforms, climb for points, enjoy generated Web Audio effects, and chase a high score saved in localStorage.
 
-[Open Jumper](jumper/index.html)
+[Open Jumper](jumper/index.html) · [Read the Jumper README](jumper/README.md)
 
 ### Sky Run
 
 An original endless side-scrolling jump-and-run game built with plain HTML, CSS, and JavaScript. Navigate floating platforms, stomp abstract roaming drones, and survive with one life while the trail procedurally extends forever. It uses original geometric visuals and no external game assets.
 
-[Open Sky Run](sky-run/index.html)
+[Open Sky Run](sky-run/index.html) · [Read the Sky Run README](sky-run/README.md)
 
 ### Scientific Calculator
 

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tools</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Base64 Encoder/Decoder & Timestamp Converter</h1>
+    <div id="app">
+        <section>
+            <h2>Base64 Encode/Decode</h2>
+            <textarea id="base64Input" placeholder="Enter text"></textarea>
+            <button onclick="encodeBase64()">Encode</button>
+            <button onclick="decodeBase64()">Decode</button>
+            <textarea id="base64Output" placeholder="Result" readonly></textarea>
+        </section>
+        <section>
+            <h2>Timestamp Converter</h2>
+            <p class="hint">Supports common timestamp styles such as Unix seconds, JavaScript milliseconds, microseconds, nanoseconds, .NET ticks, and ISO/date string input.</p>
+            <input type="text" id="timestampInput" placeholder="Enter timestamp or date/time">
+            <button onclick="convertTimestamp()">Convert</button>
+            <div id="dateTimeOutput" class="output-list"></div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

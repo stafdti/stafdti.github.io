@@ -1,0 +1,239 @@
+:root {
+    --bg: #1e1e2f;
+    --card-bg: #2a2a40;
+    --card-hover: #34344f;
+    --group-bg: #25253a;
+    --text: #f0f0f5;
+    --muted-text: #a0a0b8;
+    --accent: #7a7aff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 120px;
+}
+
+h1 {
+    margin: 0 0 8px 0;
+    font-size: 2rem;
+    letter-spacing: 1px;
+}
+
+p.subtitle {
+    margin: 0 0 40px 0;
+    color: var(--muted-text);
+    font-size: 0.95rem;
+}
+
+.dashboard {
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.app-group {
+    min-height: 130px;
+    padding: 18px;
+    background: var(--group-bg);
+    border: 1px solid rgba(122, 122, 255, 0.2);
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.group-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px 2px;
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+}
+
+.group-title::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: rgba(122, 122, 255, 0.3);
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.bom-section {
+    width: 100%;
+    min-width: 0;
+    margin-top: 24px;
+    padding: 18px;
+    background: var(--group-bg);
+    border: 1px solid rgba(122, 122, 255, 0.2);
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.bom-intro {
+    margin: -8px 0 16px 2px;
+    color: var(--muted-text);
+    font-size: 0.82rem;
+}
+
+.bom-table-wrapper {
+    overflow-x: auto;
+}
+
+.bom-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+}
+
+.bom-table th,
+.bom-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid rgba(122, 122, 255, 0.18);
+    text-align: left;
+    vertical-align: top;
+}
+
+.bom-table th {
+    color: var(--accent);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.bom-table td {
+    color: var(--muted-text);
+}
+
+.bom-table td:first-child {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.bom-table a {
+    color: var(--accent);
+}
+
+.widget {
+    width: 128px;
+    max-width: 100%;
+    min-width: 0;
+    justify-self: center;
+    aspect-ratio: 1;
+    padding: 2px;
+    background: var(--card-bg);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--text);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.widget:hover {
+    background: var(--card-hover);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+}
+
+.widget:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.widget .icon {
+    font-size: 38px;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.widget .label {
+    font-size: 0.76rem;
+    text-align: center;
+    padding: 0 4px;
+    color: var(--text);
+    opacity: 0.9;
+}
+
+footer {
+    margin-top: 60px;
+    font-size: 0.75rem;
+    color: #6c6c80;
+}
+
+p.disclaimer {
+    margin: 10px 0 0 0;
+    font-size: 0.7rem;
+    color: #55566b;
+    text-align: center;
+}
+
+@media (max-width: 1100px) {
+    .dashboard {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 32px 8px;
+    }
+
+    .dashboard {
+        gap: 16px;
+    }
+
+    .dashboard-grid {
+        gap: 10px;
+    }
+
+    .app-group {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 360px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .widget {
+        min-height: 0;
+    }
+
+    .widget .icon {
+        font-size: 32px;
+    }
+
+    .widget .label {
+        font-size: 0.7rem;
+    }
+}
