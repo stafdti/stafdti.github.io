@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Duo Block Cascade, a two-player split-screen polyomino battle game.">
+    <title>Duo Block Cascade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <div>
+                <p class="eyebrow">LOCAL VERSUS ARCADE</p>
+                <h1>DUO BLOCK CASCADE</h1>
+            </div>
+            <div class="header-actions">
+                <button id="startButton" class="arcade-button primary" type="button" onclick="window.startDuoBattle()">START BATTLE</button>
+                <button id="pauseButton" class="arcade-button" type="button">PAUSE [P]</button>
+                <button id="soundButton" class="arcade-button" type="button">SOUND: ON</button>
+                <button id="resetButton" class="arcade-button danger" type="button">RESET</button>
+            </div>
+        </header>
+
+        <section class="scoreboard" aria-label="Player scores">
+            <div class="score-card player-one">
+                <span class="player-label">PLAYER ONE</span>
+                <strong id="scoreOne">000000</strong>
+                <span><b id="linesOne">0</b> LINES · LEVEL <b id="levelOne">1</b></span>
+            </div>
+            <div class="versus" aria-hidden="true">VS</div>
+            <div class="score-card player-two">
+                <span class="player-label">PLAYER TWO</span>
+                <strong id="scoreTwo">000000</strong>
+                <span><b id="linesTwo">0</b> LINES · LEVEL <b id="levelTwo">1</b></span>
+            </div>
+        </section>
+
+        <section class="battlefield" aria-label="Two-player game boards">
+            <article class="player-area player-one">
+                <div class="player-heading">
+                    <h2>PLAYER ONE</h2>
+                </div>
+                <div class="board-layout">
+                    <aside class="preview-panel">
+                        <div class="preview-box">
+                            <span>NEXT</span>
+                            <canvas id="nextOne" width="96" height="96"></canvas>
+                        </div>
+                        <div class="preview-box">
+                            <span>HOLD [Q]</span>
+                            <canvas id="holdOne" width="96" height="96"></canvas>
+                        </div>
+                        <p class="controls"><kbd>A</kbd><kbd>D</kbd> move · <kbd>W</kbd> rotate · <kbd>S</kbd> drop · <kbd>SPACE</kbd> slam · <kbd>Q</kbd> hold</p>
+                    </aside>
+                    <div class="board-frame">
+                        <canvas id="boardOne" width="300" height="600" aria-label="Player one board"></canvas>
+                    </div>
+                </div>
+            </article>
+
+            <div class="divider" aria-hidden="true"></div>
+
+            <article class="player-area player-two">
+                <div class="player-heading">
+                    <h2>PLAYER TWO</h2>
+                </div>
+                <div class="board-layout">
+                    <div class="board-frame">
+                        <canvas id="boardTwo" width="300" height="600" aria-label="Player two board"></canvas>
+                    </div>
+                    <aside class="preview-panel">
+                        <div class="preview-box">
+                            <span>NEXT</span>
+                            <canvas id="nextTwo" width="96" height="96"></canvas>
+                        </div>
+                        <div class="preview-box">
+                            <span>HOLD [.]</span>
+                            <canvas id="holdTwo" width="96" height="96"></canvas>
+                        </div>
+                        <p class="controls"><kbd>←</kbd><kbd>→</kbd> move · <kbd>↑</kbd> rotate · <kbd>↓</kbd> drop · <kbd>ENTER</kbd> slam · <kbd>.</kbd> hold</p>
+                    </aside>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <div id="overlay" class="overlay">
+        <div class="overlay-card">
+            <p class="eyebrow">TWO PLAYER CASCADE</p>
+            <h2 id="overlayTitle">READY?</h2>
+            <p id="overlayText">Clear a line and an unfinished garbage line appears on the other player's board.</p>
+            <button id="overlayButton" class="arcade-button primary" type="button" autofocus onclick="window.startDuoBattle()">START BATTLE</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

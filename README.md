@@ -6,6 +6,7 @@ This repository is a collection of small, browser-based applications generated w
 
 - [Base64 & Timestamp Tools](tools/README.md)
 - [Block Cascade](#block-cascade)
+- [Duo Block Cascade](#duo-block-cascade)
 - [Conway's Game of Life](#conways-game-of-life)
 - [Police Chase 2000](#police-chase-2000)
 - [Meteroite](#meteroite)
@@ -55,6 +56,12 @@ A self-contained cellular automata simulator with an editable 40×40 board, play
 A retro-styled arcade puzzle where you arrange falling polyomino pieces to clear rows. Includes keyboard and touch controls, synthesized sound effects, selectable themes, and a saved best score.
 
 [Read the Block Cascade README](block-cascade/README.md)
+
+### Duo Block Cascade
+
+A local two-player split-screen battle version of Block Cascade. Player One uses WASD and Player Two uses the arrow keys; clearing lines sends the same number of unfinished garbage lines to the opponent.
+
+[Open Duo Block Cascade](duo-block-cascade/index.html) · [Read the Duo Block Cascade README](duo-block-cascade/README.md)
 
 ### Police Chase 2000
 
